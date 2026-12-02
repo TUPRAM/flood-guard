@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 
 import type { RankKey } from "@/lib/landing-why/figures";
 
-import styles from "./why-landing.module.css";
+import styles from "./why.module.css";
 
 /**
  * Switches the turning-point section between ordering the subdistricts by flooded land and by FloodGuard priority.

@@ -1,7 +1,7 @@
 import map from "@/lib/landing-why/mae-sai-map.json";
 import type { SubdistrictFigure } from "@/lib/landing-why/figures";
 
-import styles from "./why-landing.module.css";
+import styles from "./why.module.css";
 
 type Variant = "place" | "rank" | "focus" | "mini-water" | "mini-priority";
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import styles from "./why-landing.module.css";
+import styles from "./why.module.css";
 
 export interface PageAct { id: string; label: string; }
 

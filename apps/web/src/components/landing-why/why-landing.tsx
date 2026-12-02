@@ -7,7 +7,7 @@ import { PageProgress, type PageAct } from "./page-progress.client";
 import { RankSwitch } from "./rank-switch.client";
 import { Reveal } from "./reveal.client";
 import { ViewsStage } from "./views-stage.client";
-import styles from "./why-landing.module.css";
+import styles from "./why.module.css";
 
 const ACTS: PageAct[] = [
   { id: "top", label: "Start" },
@@ -218,7 +218,8 @@ export function WhyLanding() {
           </div>
         </section>
 
-        <section id="why" className={styles.hero} aria-labelledby="why-title">
+        <section id="why" className={`${styles.hero} ${styles.screen}`} aria-labelledby="why-title">
+          <div className={styles.frame}>
           <Reveal className={`${styles.wrap} ${styles.reveal}`}>
             <div className={styles.heroGrid}>
               <div>
@@ -238,6 +239,7 @@ export function WhyLanding() {
               </div>
             </div>
           </Reveal>
+          </div>
         </section>
 
         <div className={styles.ticker} aria-hidden="true" data-ground="dark">
@@ -251,7 +253,8 @@ export function WhyLanding() {
           </div>
         </div>
 
-        <section id="gap" className={`${styles.band} ${styles.bandSurface}`} aria-labelledby="gap-title">
+        <section id="gap" className={`${styles.band} ${styles.bandSurface} ${styles.screen}`} aria-labelledby="gap-title">
+          <div className={styles.frame}>
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
               <Act numeral="I">The gap</Act>
@@ -266,9 +269,11 @@ export function WhyLanding() {
               </div>
             </div>
           </div>
+          </div>
         </section>
 
-        <section id="mae-sai" className={styles.band} aria-labelledby="mae-sai-title">
+        <section id="mae-sai" className={`${styles.band} ${styles.screen}`} aria-labelledby="mae-sai-title">
+          <div className={styles.frame}>
           <div className={`${styles.wrap} ${styles.place}`}>
             <div className={styles.placeCopy}>
               <Act numeral="II">Mae Sai</Act>
@@ -300,16 +305,18 @@ export function WhyLanding() {
               </figcaption>
             </figure>
           </div>
+          </div>
         </section>
 
-        <section id="turning-point" data-ground="dark" className={`${styles.band} ${styles.inverse}`} aria-labelledby="turning-title">
+        <section id="turning-point" data-ground="dark" className={`${styles.band} ${styles.inverse} ${styles.screen}`} aria-labelledby="turning-title">
+          <div className={styles.frame}>
           <div className={styles.wrap}>
             <RankSwitch
               heading={(
                 <div className={styles.sectionHead}>
                   <Act numeral="III">The turning point</Act>
                   <h2 id="turning-title" className={styles.sectionTitle}>The most flooded place was not the most urgent.</h2>
-                  <p className={styles.lead}>Order the eight subdistricts by how much land flooded, then by FloodGuard&apos;s priority score.</p>
+                  <p className={styles.lead}>Order the eight subdistricts two ways: by flooded land, then by priority.</p>
                 </div>
               )}
             >
@@ -354,9 +361,11 @@ export function WhyLanding() {
               </div>
             </RankSwitch>
           </div>
+          </div>
         </section>
 
-        <section id="road-1" className={`${styles.band} ${styles.bandSurface}`} aria-labelledby="road-title">
+        <section id="road-1" className={`${styles.band} ${styles.bandSurface} ${styles.screen}`} aria-labelledby="road-title">
+          <div className={styles.frame}>
           <div className={`${styles.wrap} ${styles.road}`}>
             <div className={styles.roadCopy}>
               <Act numeral="IV">One road</Act>
@@ -388,9 +397,11 @@ export function WhyLanding() {
               </figcaption>
             </figure>
           </div>
+          </div>
         </section>
 
-        <section id="three-views" className={styles.band} aria-labelledby="views-title">
+        <section id="three-views" className={`${styles.band} ${styles.screen} ${styles.screenPinned}`} aria-labelledby="views-title">
+          <div className={styles.pin} data-view-pin><div className={styles.frame}>
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
               <Act numeral="V">Three views</Act>
@@ -421,9 +432,11 @@ export function WhyLanding() {
             </ViewsStage>
             <p className={`${styles.source} ${styles.stageCaption}`}>Simplified mockups of the FloodGuard views, drawn for this page. Scores are case SE1.</p>
           </div>
+          </div></div>
         </section>
 
-        <section id="limits" className={`${styles.band} ${styles.bandSurface}`} aria-labelledby="limits-title">
+        <section id="limits" className={`${styles.band} ${styles.bandSurface} ${styles.screen}`} aria-labelledby="limits-title">
+          <div className={styles.frame}>
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
               <Act numeral="VI">How and limits</Act>
@@ -455,16 +468,18 @@ export function WhyLanding() {
                   <li>Research models feed no score; they are report-only.</li>
                 </ul>
               </div>
-            </div>
-            <div className={styles.spread}>
-              <strong className={styles.num}>{n(d.floodInputSpread.low)} → {n(d.floodInputSpread.high)}</strong>
-              <p>residents in the district lose every road route, depending only on which flood map is read. That is why every FloodGuard view says which map it used and how sure it is.</p>
+              <div className={styles.spread}>
+                <strong className={styles.num}>{n(d.floodInputSpread.low)} → {n(d.floodInputSpread.high)}</strong>
+                <p>residents in the district lose every road route, depending only on which flood map is read. That is why every FloodGuard view says which map it used and how sure it is.</p>
+              </div>
             </div>
             <p className={styles.source} style={{ marginTop: 14 }}>docs/flood_input_comparison.md · same roads, residents and closure rule; only the flood map changes · confidence low</p>
           </div>
+          </div>
         </section>
 
-        <section id="next" data-ground="dark" className={`${styles.band} ${styles.inverse}`} aria-labelledby="next-title">
+        <section id="next" data-ground="dark" className={`${styles.band} ${styles.inverse} ${styles.screen}`} aria-labelledby="next-title">
+          <div className={styles.frame}>
           <div className={`${styles.wrap} ${styles.finale}`}>
             <div className={styles.finaleCopy}>
               <p className={styles.eyebrow}>Next</p>
@@ -476,6 +491,7 @@ export function WhyLanding() {
               <a href="/command/"><b>Planning</b><small>For planners: the Mae Sai replay and priorities</small></a>
               <a href="/studio/"><b>Studio</b><small>For analysts: evidence, tests and limits</small></a>
             </div>
+          </div>
           </div>
         </section>
       </main>

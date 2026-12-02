@@ -1,5 +1,11 @@
 # Landing Visual System
 
+> Landing-only spec. The site-wide tokens, components and wording rules are in
+> `docs/design-guidelines.md`; this file may go further for the landing scene
+> but must not contradict it. Since 2 December 2026 the site uses one blue
+> palette: the warm paper, teal and amber values in "Identity And Typography"
+> below are retired (see `docs/design-guidelines.md` §2–§3).
+
 Stage 3, September 12, 2026. The implemented key frames are rendered from one
 authored model, not independently generated dry and flooded pictures.
 

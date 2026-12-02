@@ -24,12 +24,18 @@ const ACTS: PageAct[] = [
 const n = (value: number) => value.toLocaleString("en-US");
 
 /**
- * On desktop the opener is one fixed 1440 x 831 design frame (a 1440 x 900 screen minus the header) scaled to fit the
- * space below the header, so its composition, type sizes and details look the same on every desktop size. This runs
- * inline, right after the opener is parsed, so the first paint is already at the right scale; it writes the scale to a
- * small style element rather than to a React-managed node. Below 1100 px the opener flows normally (CSS ignores it).
+ * Fixed desktop mode. On a device with a mouse or trackpad the whole landing is one 1440 px-wide design scaled to the
+ * window (CSS zoom on <html>), so it keeps the same composition at every window size and every browser zoom level.
+ * Sizes that depend on the window are pinned to the design (--vw is 14.4 px, --vh is the window height in design
+ * pixels), the tablet and phone rules are switched off (html[data-fg-fixed]), and the opener's 1440 x 831 frame is
+ * scaled to the space below the header. Touch devices keep the normal responsive page.
+ *
+ * It runs inline at the top of the page, so the first paint is already at the right scale, and again on resize (a
+ * browser zoom is a resize). It writes to a small style element and to <html> (which the layout marks with
+ * suppressHydrationWarning), not to nodes React renders here. It also switches the scroll rail on early, so the
+ * native scrollbar never takes width from the design.
  */
-const OPENER_FIT = `(function(){var e=document.querySelector("[data-opener]");if(!e)return;function f(){var r=e.getBoundingClientRect();if(!r.width||!r.height)return;var s=Math.min(r.width/1440,r.height/831),t=document.getElementById("fg-opener-fit");if(!t){t=document.createElement("style");t.id="fg-opener-fit";document.head.appendChild(t)}t.textContent=":root{--fg-opener-scale:"+s.toFixed(4)+"}"}f();addEventListener("resize",f)})();`;
+const LANDING_FIT = `(function(){var d=document.documentElement,m=matchMedia("(hover: hover) and (pointer: fine)");function f(){var t=document.getElementById("fg-fit");if(!t){t=document.createElement("style");t.id="fg-fit";document.head.appendChild(t)}var fixed=m.matches,w=innerWidth,h=innerHeight;if(!w||!h)return;var z=fixed?w/1440:1,vh=h/z,cw=fixed?1440:d.clientWidth,s=Math.min(cw/1440,(vh-69)/831);if(fixed){d.setAttribute("data-fg-fixed","");d.setAttribute("data-fg-rail","on")}else d.removeAttribute("data-fg-fixed");t.textContent=(fixed?"html{zoom:"+z.toFixed(5)+"}":"")+":root{--fg-opener-scale:"+Math.max(.3,s).toFixed(4)+";--fg-vh:"+(vh/100).toFixed(3)+"px}"}f();addEventListener("resize",f);if(m.addEventListener)m.addEventListener("change",f)})();`;
 const CLASS_STYLE = { A: styles.classA, B: styles.classB, C: styles.classC, D: styles.classD, E: styles.classE } as const;
 const CLASS_NAME = { A: "Protect Lives Now", B: "Keep Routes Open", C: "Protect Essential Services", D: "Build Resilience", E: "Monitor and Verify" } as const;
 
@@ -163,6 +169,8 @@ export function WhyLanding() {
 
   return (
     <div className={styles.page}>
+      {/* Sets the fixed desktop scale before first paint (and on resize); see LANDING_FIT. */}
+      <script dangerouslySetInnerHTML={{ __html: LANDING_FIT }} />
       <MaeSaiMapDefs />
       <header className={styles.header}>
         <div className={styles.wrap}>
@@ -208,8 +216,6 @@ export function WhyLanding() {
             <HeroPhone figures={figures} koChang={koChang} />
           </div>
           </div>
-          {/* Sets the opener's scale before first paint (and on resize); see OPENER_FIT. */}
-          <script dangerouslySetInnerHTML={{ __html: OPENER_FIT }} />
         </section>
 
         <section id="why" className={styles.hero} aria-labelledby="why-title">

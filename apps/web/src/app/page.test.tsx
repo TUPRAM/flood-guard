@@ -11,7 +11,7 @@ describe("Landing root", () => {
     expect(html).toContain("data-fg-landing");
     expect(html).toContain('id="main-content"');
     expect(html).toContain('lang="en"');
-    expect(visibleText).toMatch(/Every flood map shows the water\. We show who&#x27;s cut off\./);
+    expect(visibleText).toMatch(/Every flood map shows the water\. We show who&#x27;s been cut off\./);
     expect(visibleText).toMatch(/disasters recorded in ASEAN in 2024 were floods/);
     expect(visibleText).toMatch(/The most flooded place was not the most urgent\./);
     for (const route of ["public", "command", "studio"]) expect(html).toContain(`href="/${route}/"`);

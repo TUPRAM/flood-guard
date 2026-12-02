@@ -22,6 +22,14 @@ const ACTS: PageAct[] = [
 ];
 
 const n = (value: number) => value.toLocaleString("en-US");
+
+/**
+ * On desktop the opener is one fixed 1440 x 831 design frame (a 1440 x 900 screen minus the header) scaled to fit the
+ * space below the header, so its composition, type sizes and details look the same on every desktop size. This runs
+ * inline, right after the opener is parsed, so the first paint is already at the right scale; it writes the scale to a
+ * small style element rather than to a React-managed node. Below 1100 px the opener flows normally (CSS ignores it).
+ */
+const OPENER_FIT = `(function(){var e=document.querySelector("[data-opener]");if(!e)return;function f(){var r=e.getBoundingClientRect();if(!r.width||!r.height)return;var s=Math.min(r.width/1440,r.height/831),t=document.getElementById("fg-opener-fit");if(!t){t=document.createElement("style");t.id="fg-opener-fit";document.head.appendChild(t)}t.textContent=":root{--fg-opener-scale:"+s.toFixed(4)+"}"}f();addEventListener("resize",f)})();`;
 const CLASS_STYLE = { A: styles.classA, B: styles.classB, C: styles.classC, D: styles.classD, E: styles.classE } as const;
 const CLASS_NAME = { A: "Protect Lives Now", B: "Keep Routes Open", C: "Protect Essential Services", D: "Build Resilience", E: "Monitor and Verify" } as const;
 
@@ -109,7 +117,6 @@ function HeroPhone({ figures, koChang }: { figures: SubdistrictFigure[]; koChang
   ];
   return (
     <div className={styles.openerDevice}>
-      <div className={styles.rings} aria-hidden="true"><i /><i /><i /></div>
       <div
         className={styles.heroPhone}
         role="img"
@@ -135,7 +142,6 @@ function HeroPhone({ figures, koChang }: { figures: SubdistrictFigure[]; koChang
           <div className={styles.hpTabs}><span>Map</span><span className={styles.hpTabOn}>Priority</span><span>Roads</span><span>Evidence</span></div>
         </div>
       </div>
-      <p className={`${styles.source} ${styles.openerCaption}`}>Simplified mockup · case SE1, a scenario · confidence {koChang.confidence}</p>
     </div>
   );
 }
@@ -179,8 +185,9 @@ export function WhyLanding() {
       <main id="main-content" className={styles.story} data-fg-landing="why" lang="en">
         <PageProgress acts={ACTS} />
 
-        <section id="top" className={styles.opener} aria-labelledby="top-title">
-          <div className={`${styles.wrap} ${styles.openerGrid}`}>
+        <section id="top" className={styles.opener} data-opener aria-labelledby="top-title">
+          <div className={`${styles.wrap} ${styles.openerFrame}`}>
+          <div className={styles.openerGrid}>
             <div className={styles.openerCopy}>
               <p className={styles.openerKicker}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- a 28px static mark */}
@@ -190,7 +197,7 @@ export function WhyLanding() {
               <h1 id="top-title" className={styles.openerTitle}>
                 <span>Every flood map</span>
                 <span>shows the water.</span>
-                <span className={styles.openerAccent}>We show who&apos;s cut off.</span>
+                <span className={styles.openerAccent}>We show who&apos;s been cut off.</span>
               </h1>
               <p className={styles.openerLead}>FloodGuard adds people, roads and hospitals to the official flood map. It shows which homes lose their way to help, which subdistrict to look at first, and which road to check. Tested on the 2024 floods in Mae Sai, Thailand.</p>
               <div className={styles.actions}>
@@ -205,7 +212,9 @@ export function WhyLanding() {
             </div>
             <HeroPhone figures={figures} koChang={koChang} />
           </div>
-          <a className={styles.scrollCue} href="#why">Scroll. It starts with one number. <span aria-hidden="true">↓</span></a>
+          </div>
+          {/* Sets the opener's scale before first paint (and on resize); see OPENER_FIT. */}
+          <script dangerouslySetInnerHTML={{ __html: OPENER_FIT }} />
         </section>
 
         <section id="why" className={styles.hero} aria-labelledby="why-title">

@@ -138,7 +138,7 @@ function HeroPhone({ figures, koChang }: { figures: SubdistrictFigure[]; koChang
           <div className={styles.hpTiles}>
             {tiles.map((tile) => <div key={tile.label}><small>{tile.label}</small><b className={styles.num}>{tile.value}</b></div>)}
           </div>
-          <div className={styles.hpCheck}><span>Road 1 · check first</span><span>→</span></div>
+          <div className={styles.hpCheck}><span>Road 1 · check first</span></div>
           <div className={styles.hpTabs}><span>Map</span><span className={styles.hpTabOn}>Priority</span><span>Roads</span><span>Evidence</span></div>
         </div>
       </div>
@@ -178,7 +178,7 @@ export function WhyLanding() {
             <a href="#next">Workspaces</a>
             <a href="/policy/">Policy</a>
           </nav>
-          <a className={`${styles.btn} ${styles.btnPrimary}`} href="/command/">Open Planning <span aria-hidden="true">↗</span></a>
+          <a className={`${styles.btn} ${styles.btnPrimary}`} href="/command/">Open Planning</a>
         </div>
       </header>
 
@@ -189,11 +189,6 @@ export function WhyLanding() {
           <div className={`${styles.wrap} ${styles.openerFrame}`}>
           <div className={styles.openerGrid}>
             <div className={styles.openerCopy}>
-              <p className={styles.openerKicker}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- a 28px static mark */}
-                <img src="/floodguard-logo.png" alt="" width={28} height={28} />
-                FloodGuard · flood preparedness for Thailand
-              </p>
               <h1 id="top-title" className={styles.openerTitle}>
                 <span>Every flood map</span>
                 <span>shows the water.</span>
@@ -201,8 +196,8 @@ export function WhyLanding() {
               </h1>
               <p className={styles.openerLead}>FloodGuard adds people, roads and hospitals to the official flood map. It shows which homes lose their way to help, which subdistrict to look at first, and which road to check. Tested on the 2024 floods in Mae Sai, Thailand.</p>
               <div className={styles.actions}>
-                <a className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLarge}`} href="/command/">Open the Mae Sai replay <span aria-hidden="true">↗</span></a>
-                <a className={`${styles.btn} ${styles.btnSecondary} ${styles.btnLarge}`} href="#why">See why it matters <span aria-hidden="true">↓</span></a>
+                <a className={`${styles.btn} ${styles.btnPrimary} ${styles.btnLarge}`} href="/command/">Open the Mae Sai replay</a>
+                <a className={`${styles.btn} ${styles.btnSecondary} ${styles.btnLarge}`} href="#why">See why it matters</a>
               </div>
               <dl className={styles.openerStats}>
                 <div><dt className={styles.num}>8</dt><dd>subdistricts ranked by priority</dd></div>
@@ -407,7 +402,7 @@ export function WhyLanding() {
                     <small>{step.who}</small>
                     <q>{step.question}</q>
                     <div className={styles.viewAnswer}><b>{step.view}</b>{step.answer}</div>
-                    <a className={`${styles.btn} ${styles.btnSecondary}`} href={step.href}>{step.cta} <span aria-hidden="true">↗</span></a>
+                    <a className={`${styles.btn} ${styles.btnSecondary}`} href={step.href}>{step.cta}</a>
                   </article>
                 ))}
               </div>
@@ -471,9 +466,9 @@ export function WhyLanding() {
               <p className={styles.lead}>FloodGuard is ready to be tried with district offices and in local flood drills, and to be tested on more floods in Thailand and across ASEAN.</p>
             </div>
             <div className={styles.workspaces}>
-              <a href="/public/"><b>Public</b><small>For households: your area, a plan, contacts</small><span aria-hidden="true">↗</span></a>
-              <a href="/command/"><b>Planning</b><small>For planners: the Mae Sai replay and priorities</small><span aria-hidden="true">↗</span></a>
-              <a href="/studio/"><b>Studio</b><small>For analysts: evidence, tests and limits</small><span aria-hidden="true">↗</span></a>
+              <a href="/public/"><b>Public</b><small>For households: your area, a plan, contacts</small></a>
+              <a href="/command/"><b>Planning</b><small>For planners: the Mae Sai replay and priorities</small></a>
+              <a href="/studio/"><b>Studio</b><small>For analysts: evidence, tests and limits</small></a>
             </div>
           </div>
         </section>

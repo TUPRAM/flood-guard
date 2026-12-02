@@ -125,7 +125,8 @@
   :global(html[data-fg-rail="on"]):has(.page) { scrollbar-width: none; }
   :global(html[data-fg-rail="on"]):has(.page)::-webkit-scrollbar { display: none; width: 0; height: 0; }
   :global(html[data-fg-rail="on"]) .progress { display: none; }
-  :global(html[data-fg-rail="on"]) .rail { position: fixed; z-index: 50; top: calc(env(safe-area-inset-top, 0px) + 12px); right: env(safe-area-inset-right, 0px); bottom: 12px; display: block; width: 24px; }
+  /* Starts under the sticky header (68px + its 1px border), so the rail never runs behind the navigation. */
+  :global(html[data-fg-rail="on"]) .rail { position: fixed; z-index: 35; top: calc(env(safe-area-inset-top, 0px) + 69px + 12px); right: env(safe-area-inset-right, 0px); bottom: 12px; display: block; width: 24px; }
   .railTrack { display: flex; flex-direction: column; gap: 4px; height: 100%; margin: 0; padding: 0; list-style: none; cursor: grab; touch-action: none; }
   .rail[data-dragging="true"] .railTrack { cursor: grabbing; }
   .railSegment { position: relative; flex-basis: 0; flex-grow: 1; min-height: 4px; }

@@ -36,5 +36,6 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a>{children}<PwaRegister autoHidePaths={AUTO_HIDE_AVAILABILITY_PATHS} /></body></html>;
+  // suppressHydrationWarning: the landing's inline fit script marks <html> (data-fg-fixed, data-fg-rail) before hydration.
+  return <html lang="en" suppressHydrationWarning><body><a className="skip-link" href="#main-content">Skip to content</a>{children}<PwaRegister autoHidePaths={AUTO_HIDE_AVAILABILITY_PATHS} /></body></html>;
 }

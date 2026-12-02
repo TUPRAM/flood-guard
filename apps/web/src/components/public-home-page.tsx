@@ -808,9 +808,8 @@ export function PublicHomePage({
                 rel="noreferrer"
               >
                 {th ? "ตรวจสอบประกาศปัจจุบันจาก ปภ." : "Check current DDPM updates"}
-                <span aria-hidden="true">↗</span>
               </a>
-              {researchHref ? <a className="public-home-research-link" href={researchHref}>{th ? "สำรวจกรณีศึกษาวิจัย →" : "Explore research cases →"}</a> : null}
+              {researchHref ? <a className="public-home-research-link" href={researchHref}>{th ? "สำรวจกรณีศึกษาวิจัย" : "Explore research cases"}</a> : null}
             </aside>
           </div>
         )}

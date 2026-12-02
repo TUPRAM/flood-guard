@@ -101,29 +101,45 @@
 .header .btn { min-height: 44px; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* ---------- page progress: the water gauge and the progress bar ---------- */
+/* ---------- the scroll rail (after pram-portfolio.com) and the touch progress bar ---------- */
 .story { position: relative; }
-.gauge { position: fixed; z-index: 30; right: max(18px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: none; }
-.gauge ol { position: relative; list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 26px; }
-.gauge ol::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 4px; border-radius: 4px; background: rgb(12 39 64 / 10%); }
-.gaugeFill { position: absolute; left: 4px; bottom: 4px; width: 4px; border-radius: 4px; background: linear-gradient(var(--water-shallow), var(--water-deep)); height: 0; }
-.gauge a { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 20px; font: 600 11px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-quiet); text-decoration: none; opacity: .55; }
-.gauge a::after { content: ""; position: absolute; left: -18px; width: 12px; height: 2px; background: var(--ink-quiet); }
-.gauge a span { padding: 4px 8px; border-radius: 4px; }
-.gauge a[aria-current] { opacity: 1; color: var(--ink); }
-.gauge a[aria-current]::after { background: var(--accent); height: 3px; width: 14px; }
-.gauge a:hover, .gauge a:focus-visible { opacity: 1; }
-/* Compact by default: labels show on hover or keyboard focus, beside the tick, so the rail never covers content. */
-.gauge a span { position: absolute; right: 26px; white-space: nowrap; background: #fff; box-shadow: var(--sh-sm); opacity: 0; transform: translateX(6px); transition: opacity .15s ease, transform .15s ease; pointer-events: none; }
-.gauge a:hover span, .gauge a:focus-visible span { opacity: 1; transform: none; }
-.gauge a { width: 14px; justify-content: flex-start; }
-@media (min-width: 1640px) {
-  .gauge a { width: auto; justify-content: flex-end; }
-  .gauge a span { position: static; opacity: 1; transform: none; background: transparent; box-shadow: none; }
-  .gauge a[aria-current] span { background: #fff; box-shadow: var(--sh-sm); }
+.rail {
+  --rail-bar: rgb(12 39 64 / 16%);
+  --rail-fill: var(--accent);
+  --rail-chip: rgb(255 255 255 / 96%);
+  --rail-text: var(--ink-quiet);
+  --rail-text-current: var(--ink);
+  display: none;
+}
+.rail[data-ground="dark"] {
+  --rail-bar: rgb(255 255 255 / 22%);
+  --rail-fill: #ffffff;
+  --rail-chip: rgb(6 36 63 / 94%);
+  --rail-text: var(--ink-inverse-muted);
+  --rail-text-current: #ffffff;
 }
 .progress { position: fixed; z-index: 45; left: 0; top: env(safe-area-inset-top, 0px); height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--water-shallow), var(--water-deep)); }
-@media (min-width: 1100px) { .gauge { display: block; } .progress { display: none; } }
+/* With a mouse, the rail replaces the native scrollbar; touch screens keep theirs and the progress bar. */
+@media (hover: hover) and (pointer: fine) {
+  /* Only once the rail's script has switched it on, so a page without JavaScript keeps its native scrollbar. */
+  :global(html[data-fg-rail="on"]):has(.page) { scrollbar-width: none; }
+  :global(html[data-fg-rail="on"]):has(.page)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  :global(html[data-fg-rail="on"]) .progress { display: none; }
+  :global(html[data-fg-rail="on"]) .rail { position: fixed; z-index: 50; top: calc(env(safe-area-inset-top, 0px) + 12px); right: env(safe-area-inset-right, 0px); bottom: 12px; display: block; width: 24px; }
+  .railTrack { display: flex; flex-direction: column; gap: 4px; height: 100%; margin: 0; padding: 0; list-style: none; cursor: grab; touch-action: none; }
+  .rail[data-dragging="true"] .railTrack { cursor: grabbing; }
+  .railSegment { position: relative; flex-basis: 0; flex-grow: 1; min-height: 4px; }
+  .railSegment::before, .railSegment::after { content: ""; position: absolute; top: 0; right: 8px; bottom: 0; width: 3px; border-radius: 2px; }
+  .railSegment::before { background: var(--rail-bar); transition: background-color .2s ease; }
+  .railSegment::after { background: var(--rail-fill); transform: scaleY(var(--fill, 0)); transform-origin: center top; transition: background-color .2s ease; }
+  .railLabel { position: absolute; top: -4px; right: 20px; max-width: 16rem; overflow: hidden; padding: 4px 8px; border: 0; border-radius: 4px; background: var(--rail-chip); color: var(--rail-text); box-shadow: var(--sh-sm); cursor: pointer; font: 500 11.5px/1.2 var(--font-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(6px); transition: opacity .18s ease, transform .18s ease, color .18s ease; }
+  .rail:hover .railLabel, .rail[data-dragging="true"] .railLabel { opacity: 1; pointer-events: auto; transform: none; }
+  .railLabel:hover, .railSegment[data-current="true"] .railLabel { color: var(--rail-text-current); }
+  .railSegment[data-current="true"] .railLabel { font-weight: 700; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .railLabel, .railSegment::before, .railSegment::after { transition: none; }
+}
 
 /* ---------- opener: the first screen ---------- */
 .opener { position: relative; z-index: 1; padding-block: clamp(32px, 4.5vw, 64px) 20px; overflow: clip; }

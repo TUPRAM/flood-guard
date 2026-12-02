@@ -29,9 +29,14 @@ Borrowed from akaiito.ai's acts, tickers and recurring app mockups, in the
 FloodGuard palette:
 
 - **Numbered acts** (I to VI), each opening with its question.
-- **The water gauge** on the right (1100 px and wider) fills as the page
-  scrolls and lists the acts; its labels show on hover or focus, and in full
-  from 1640 px. Smaller screens get a thin progress bar along the top.
+- **The scroll rail** (after pram-portfolio.com) replaces the native
+  scrollbar on devices with a mouse: one segment per act, as long as the act's
+  share of the page, each filling as the reader moves through it. Hovering the
+  rail shows the act labels (click one to jump; the current one is bold), the
+  rail can be dragged like a scrollbar, and it switches to light ink over the
+  navy bands (`data-ground="dark"`). It repeats the header navigation, so it is
+  hidden from assistive technology. Touch screens keep their native scrollbar
+  and get a thin progress bar along the top.
 - **Recurring app mockups**: in act V a sticky stage swaps the Public phone,
   the Planning window and the Studio record as the reader passes each question.
 - **A ticker** between the hero and act I repeats the place, the scale and the
@@ -43,7 +48,8 @@ content.
 
 Everything is server-rendered. Without JavaScript the ranking shows the
 flooded-land order with its note, the three mockups stand in a column, and the
-gauge is simply absent.
+rail stays hidden with the native scrollbar in place: the rail switches itself
+on (`html[data-fg-rail="on"]`) only once its script runs.
 
 The map geometry is defined once per page (`MaeSaiMapDefs`) and every map draws
 it with SVG `<use>`: the landing's HTML is part of the blocking offline

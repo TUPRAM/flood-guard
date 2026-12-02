@@ -230,7 +230,7 @@ export function WhyLanding() {
           </Reveal>
         </section>
 
-        <div className={styles.ticker} aria-hidden="true">
+        <div className={styles.ticker} aria-hidden="true" data-ground="dark">
           <div className={styles.tickerTrack}>
             {[0, 1].map((copy) => (
               <ul key={copy}>
@@ -292,7 +292,7 @@ export function WhyLanding() {
           </div>
         </section>
 
-        <section id="turning-point" className={`${styles.band} ${styles.inverse}`} aria-labelledby="turning-title">
+        <section id="turning-point" data-ground="dark" className={`${styles.band} ${styles.inverse}`} aria-labelledby="turning-title">
           <div className={styles.wrap}>
             <RankSwitch
               heading={(
@@ -454,7 +454,7 @@ export function WhyLanding() {
           </div>
         </section>
 
-        <section id="next" className={`${styles.band} ${styles.inverse}`} aria-labelledby="next-title">
+        <section id="next" data-ground="dark" className={`${styles.band} ${styles.inverse}`} aria-labelledby="next-title">
           <div className={`${styles.wrap} ${styles.finale}`}>
             <div className={styles.finaleCopy}>
               <p className={styles.eyebrow}>Next</p>
@@ -470,7 +470,7 @@ export function WhyLanding() {
         </section>
       </main>
 
-      <footer className={styles.footer}>
+      <footer className={styles.footer} data-ground="dark">
         <div className={styles.wrap}>
           <p><b style={{ color: "#fff" }}>FloodGuard Thailand.</b> A planning tool, not an official warning, and not real-time. Sources: AHA Centre 2024 · UNOSAT/GISTDA product 4009 (CC BY-SA 4.0, used as provided) · WorldPop 2020 · © OpenStreetMap contributors · HDX COD-AB.</p>
           <nav aria-label="Footer"><a href="/policy/">Policy &amp; methods</a><a href="/journal/">Journal</a><a href="/public/">Public</a><a href="/command/">Planning</a><a href="/studio/">Studio</a></nav>

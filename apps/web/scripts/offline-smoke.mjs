@@ -34,7 +34,8 @@ for (const relative of [...routeFiles, ...requiredPublicAssets]) {
 }
 
 const routeExpectations = {
-  "index.html": [/data-fg-landing/i, /See the flood/i, /Understand what it changes/i, /illustrat/i, /href="\/public\/"/i, /href="\/command\/"/i, /href="\/studio\/"/i],
+  // The "Why FloodGuard" landing (2 Dec 2026, docs/landing-why.md): its argument, its honesty line and all three workspaces.
+  "index.html": [/data-fg-landing/i, /disasters recorded in ASEAN in 2024 were floods/i, /The most flooded place was not the most urgent/i, /not an official warning/i, /href="\/public\/"/i, /href="\/command\/"/i, /href="\/studio\/"/i],
   "public/index.html": [
     /public-app-header/i,
     /FloodGuard/i,

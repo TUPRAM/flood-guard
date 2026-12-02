@@ -196,7 +196,7 @@ try {
     await page.locator(route.selector).waitFor({ state: "visible" });
   }
 
-  // The illustrated landing retains all three workspaces and fits mobile.
+  // The landing retains all three workspaces and fits mobile.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   const rootBody = await page.locator("body").innerText();
@@ -2321,7 +2321,7 @@ function requiredFinalCopy(routePath) {
   if (routePath === "/studio/library/") return ["study-area evidence library", "non-operational", "candidate research evidence"];
   if (routePath === "/studio/brief/") return ["compare before & after routes", "research prototype", "imposed scenarios", "not observed flood conditions or safe-route guidance"];
   return routePath === "/"
-    ? ["see the flood.", "understand what it changes.", "illustrat"]
+    ? ["disasters recorded in asean in 2024 were floods.", "the most flooded place was not the most urgent.", "not an official warning"]
     : routePath === "/public/"
       // The Public header now shows the FloodGuard logo image instead of a text
       // wordmark, so the brand is no longer body text here. The nav labels and

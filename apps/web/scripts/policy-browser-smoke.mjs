@@ -312,7 +312,8 @@ try {
     await expect(policyLink).toBeVisible();
     if (area === "header") {
       await expect(policyLink).toBeInViewport();
-      const bounds = await page.locator("header").boundingBox();
+      // The landing's site header (its banner); the "Why FloodGuard" landing also has <header>s inside its sections.
+      const bounds = await page.getByRole("banner").boundingBox();
       assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 321, "The compact landing header fits 320px.");
     }
     await policyLink.click();

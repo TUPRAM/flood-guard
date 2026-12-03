@@ -62,10 +62,11 @@ let phase = "initial competition page";
 let offlineMode = false;
 let expectedDeniedNavigation = false;
 const pendingRequests = new Map();
-// Requests for the landing's own artwork: those still on their way, and the paths that have arrived.
+// Requests the landing page itself makes for its artwork (/landing/...): those still on their way, and the paths that
+// have been requested. The "Why FloodGuard" landing (PR #78) no longer draws the camera scene, so the page may request
+// none of them; the service worker still caches them all, which the cache check below covers.
 const landingArtworkInFlight = new Set();
-const landingArtworkArrived = new Set();
-const landingCameraFrames = expectedArtworkUrls.filter((url) => url.includes("/camera/"));
+const landingArtworkRequested = new Set();
 
 try {
   const context = await browser.newContext({ serviceWorkers: "allow" });
@@ -92,12 +93,15 @@ try {
   page.on("request", (request) => {
     const url = new URL(request.url());
     pendingRequests.set(request, request.url());
-    if (url.origin === baseUrl && url.pathname.startsWith("/landing/")) landingArtworkInFlight.add(request);
+    if (url.origin === baseUrl && url.pathname.startsWith("/landing/")) {
+      landingArtworkInFlight.add(request);
+      landingArtworkRequested.add(url.pathname);
+    }
     if (!approvedOrigins.has(url.origin)) unexpectedRequests.push(request.url());
   });
   page.on("requestfinished", (request) => {
     pendingRequests.delete(request);
-    if (landingArtworkInFlight.delete(request)) landingArtworkArrived.add(new URL(request.url()).pathname);
+    landingArtworkInFlight.delete(request);
   });
   page.on("requestfailed", (request) => {
     pendingRequests.delete(request);
@@ -140,12 +144,12 @@ try {
   // A saved study area lives outside the build cache. The public profile must not keep it either.
   phase = "save a study area before the downgrade";
   await saveDefaultStudyArea(page);
-  landingArtworkArrived.clear();
+  landingArtworkRequested.clear();
   await page.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
   await page.locator("main[data-fg-landing]").waitFor({ state: "visible" });
-  // The landing goes on loading its scene artwork after it is visible. The next step swaps the
-  // build behind the server; a frame still on its way would reach the public build, which does
-  // not ship it, and the 404 would belong to this test's own swap and not to the product.
+  // The landing may go on loading artwork after it is visible. The next step swaps the build
+  // behind the server; a file still on its way would reach the public build, which does not ship
+  // it, and the 404 would belong to this test's own swap and not to the product.
   await waitForLandingArtworkToSettle(page, "the landing to finish loading its artwork before the profile downgrade");
 
   phase = "competition to public downgrade";
@@ -467,11 +471,13 @@ async function performSuccessfulUpdateCheck(page) {
 }
 
 async function waitForLandingArtworkToSettle(page, description, quietMs = 1_500, timeoutMs = 45_000) {
+  // Wait for the page's load event, then for a quiet spell with no landing artwork request in flight. The test no
+  // longer insists on the camera frames: the current landing does not request them, and waiting for them never ended.
   const deadline = Date.now() + timeoutMs;
+  await page.waitForLoadState("load", { timeout: timeoutMs });
   let quietSince = null;
   while (Date.now() < deadline) {
-    const framesArrived = landingCameraFrames.every((url) => landingArtworkArrived.has(url));
-    if (framesArrived && landingArtworkInFlight.size === 0) {
+    if (landingArtworkInFlight.size === 0) {
       quietSince ??= Date.now();
       if (Date.now() - quietSince >= quietMs) return;
     } else {
@@ -479,9 +485,8 @@ async function waitForLandingArtworkToSettle(page, description, quietMs = 1_500,
     }
     await page.waitForTimeout(100);
   }
-  const missing = landingCameraFrames.filter((url) => !landingArtworkArrived.has(url));
   const inFlight = [...landingArtworkInFlight].map((request) => request.url());
-  throw new Error(`Timed out waiting for ${description}; camera frames not yet loaded: ${missing.slice(0, 4).join(", ") || "none"}; still in flight: ${inFlight.slice(0, 4).join(", ") || "none"}`);
+  throw new Error(`Timed out waiting for ${description}; requested: ${landingArtworkRequested.size}; still in flight: ${inFlight.slice(0, 4).join(", ") || "none"}`);
 }
 
 async function waitForEvaluated(page, predicate, argument, description, timeoutMs = 30_000) {

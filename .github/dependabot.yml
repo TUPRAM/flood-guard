@@ -6,8 +6,15 @@
 #
 # Grouped, monthly PRs rather than per-package weekly ones: this is a small
 # project with one primary developer, and an unreviewed flood of PRs is
-# equivalent to no monitoring at all. Security updates are ungrouped and
-# immediate.
+# equivalent to no monitoring at all.
+#
+# Security updates still open as soon as an alert appears, but they are grouped
+# too: each uv directory and the pnpm workspace has a group with
+# applies-to: security-updates, so every pending fix for that directory lands as
+# one PR instead of one PR per package. The per-package PRs piled up (#79-#96)
+# and were cleared by hand in one combined PR on 2026-12-03. The version-update
+# groups and the GeoAI runner's ignore list below are unchanged; a grouped
+# security PR for the runner must still leave the frozen packages alone.
 version: 2
 
 updates:
@@ -27,6 +34,9 @@ updates:
     groups:
       python-minor-patch:
         update-types: ["minor", "patch"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: "uv"
     directory: "/services/api"
@@ -35,6 +45,9 @@ updates:
     groups:
       api-minor-patch:
         update-types: ["minor", "patch"]
+      api-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # The GeoAI runner is a FROZEN environment: geoai-py, torch, numpy and
   # rasterio versions are asserted at runtime by geoai_runner/environment.py
@@ -56,6 +69,9 @@ updates:
     groups:
       runner-minor-patch:
         update-types: ["minor", "patch"]
+      runner-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -64,3 +80,6 @@ updates:
     groups:
       web-minor-patch:
         update-types: ["minor", "patch"]
+      web-security:
+        applies-to: security-updates
+        patterns: ["*"]

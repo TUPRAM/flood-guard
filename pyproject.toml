@@ -7,7 +7,7 @@ name = "floodguard-thailand"
 version = "0.1.0"
 description = "GeoAI decision-support prototype for flood preparedness priority scoring in Thailand."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
   { name = "FloodGuard Thailand" }
 ]

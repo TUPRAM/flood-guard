@@ -6,7 +6,7 @@ The local research package contains normalized observations, quality reviews and
 
 ## Inputs and installation
 
-Run commands from the repository root. Use Python 3.10 or later, `uv`, and the repository's pinned pnpm version from `package.json`. Synchronize the committed Python and JavaScript dependencies:
+Run commands from the repository root. Use Python 3.11 or later, `uv`, and the repository's pinned pnpm version from `package.json`. Synchronize the committed Python and JavaScript dependencies:
 
 ```powershell
 uv sync --locked --all-extras

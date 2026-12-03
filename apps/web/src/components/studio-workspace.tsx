@@ -384,7 +384,7 @@ export function StudioWorkspace({ evidenceContextId, archive = false }: StudioWo
           </>
         )}
 
-        <footer className="studio-footer"><span>{th ? "รายงานนี้ไม่ใช่คำเตือนภัยหรือการอนุญาตใช้งาน" : "This report is not a warning or operational authorization."}</span><a href={archiveHref(RESEARCH_WORKSPACE_ROUTE)} data-research-workspace-link="true">{th ? "เปิดพื้นที่ทำงานแผนที่เดิม (งานวิจัยย้อนหลัง) →" : "Open the historical map workspace →"}</a></footer>
+        <footer className="studio-footer"><span>{th ? "รายงานนี้ไม่ใช่คำเตือนภัยหรือการอนุญาตใช้งาน" : "This report is not a warning or operational authorization."}</span><a href={archiveHref(RESEARCH_WORKSPACE_ROUTE)} data-research-workspace-link="true">{th ? "เปิดพื้นที่ทำงานแผนที่เดิม (งานวิจัยย้อนหลัง)" : "Open the historical map workspace"}</a></footer>
       </div>
     </main>
   );

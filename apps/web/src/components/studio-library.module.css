@@ -15,25 +15,28 @@
 .sectionHeading p:last-child { color: #5b6b82; font-size: .85rem; line-height: 1.6; max-width: 380px; margin: 0; }
 .sectionHeading .eyebrow { margin-bottom: .5rem; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
-.card { display: flex; flex-direction: column; background: #fff; border: 1px solid #d5deeb; border-radius: 1rem; padding: 1.8rem; box-shadow: 0 4px 12px #16305804; }
-.featured { border-top: 4px solid #2e60d3; padding-top: calc(1.8rem - 3px); }
+/* Study cards in the landing's card language (docs/design-guidelines.md): hairline border, 16 px corners, no shadow,
+   mono eyebrow, Manrope title, rounded status pills, a bordered button with no arrow. */
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; color: #0c2740; }
+.featured { border-color: #cdd9e6; }
 .cardTop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
-.kind { font-size: .64rem; letter-spacing: .09em; font-weight: 700; color: #526b92; }
-.badge { padding: .35rem .5rem; border-radius: .35rem; font-size: .66rem; font-weight: 650; background: #edf3ff; color: #2853a1; }
-.amber { background: #fff4dd; color: #815313; }
-.card h3 { font-size: 1.4rem; letter-spacing: -.035em; margin: 1.1rem 0 .55rem; line-height: 1.35; }
-.card p { font-size: .88rem; line-height: 1.75; color: #52627a; margin: .15rem 0 .6rem; }
-.card dl { margin: 1.1rem 0; }
-.card dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .65rem; font-size: .8rem; padding: .65rem 0; border-bottom: 1px solid #edf0f6; line-height: 1.6; }
-.card dt { color: #65758c; }
-.card dd { margin: 0; color: #223650; }
-.card .status { font-size: .78rem; }
-.open { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; color: #2454b8; text-decoration: none; font-weight: 650; font-size: .86rem; padding-top: 1.3rem; margin-top: auto; }
-.open span { font-size: 1.3rem; }
+.kind { font: 600 11.5px/1.4 "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #17679f; }
+.badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font: 700 11.5px/1.2 "Inter Variable", "Noto Sans Thai Variable", sans-serif; background: #e6f1fb; color: #0f4c81; }
+.amber { background: #fff3cd; color: #6f4d00; }
+.card h3 { font: 800 26px/1.15 "Manrope Variable", "Noto Sans Thai Variable", sans-serif; letter-spacing: -.03em; margin: 18px 0 10px; text-wrap: balance; }
+.card p { font-size: 15px; line-height: 1.6; color: #42566b; margin: 2px 0 10px; }
+.card dl { margin: 16px 0; }
+.card dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; font-size: 14px; padding: 11px 0; border-top: 1px solid #e2e8f0; line-height: 1.5; }
+.card dt { color: #526a82; }
+.card dd { margin: 0; color: #0c2740; font-weight: 600; }
+.card .status { font-size: 13px; color: #526a82; }
+.open { display: inline-flex; align-self: flex-start; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; margin-top: auto; border: 1px solid #cdd9e6; border-radius: 8px; background: #fff; color: #0c2740; text-decoration: none; font: 650 14.5px/1 "Inter Variable", "Noto Sans Thai Variable", sans-serif; white-space: nowrap; transition: border-color .12s ease, background-color .12s ease; }
+.page .open:hover { border-color: #0f4c81; background: #e6f1fb; text-decoration: none; }
+.cards .card > p:last-of-type { margin-bottom: 20px; }
 .wide { flex-direction: row; align-items: center; gap: 2rem; }
 .wide > div { max-width: 750px; }
 .wide h3 { margin-top: .6rem; }
-.wide .open { min-width: 150px; margin: 0 0 0 auto; padding: .7rem 0; }
+.wide .open { align-self: center; margin: 0 0 0 auto; }
 .footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid #dce3ee; font-size: .78rem; line-height: 1.8; color: #607089; }
 .breadcrumbs { padding: 2rem 0 0; display: flex; gap: .6rem; color: #65758c; font-size: .8rem; }
 .breadcrumbs a { color: #2454b8; }

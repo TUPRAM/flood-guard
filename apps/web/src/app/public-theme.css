@@ -179,7 +179,7 @@
    Tones of the banner, of the panel behind it and of the scenario menu: grey on a day without practice, then one per state
    of the practice replay. Colour is never the only cue: the banner's icon and its sentence carry the state too.
 */
-.public-app-shell [data-tone="neutral"] { --tone-bg: #f4f6f9; --tone-border: var(--fg-neutral-200); --tone-stripe: var(--fg-neutral); --tone-text: var(--fg-neutral-700); }
+.public-app-shell [data-tone="neutral"] { --tone-bg: #eff4fb; --tone-border: var(--fg-neutral-200); --tone-stripe: var(--fg-neutral); --tone-text: var(--fg-neutral-700); }
 .public-app-shell [data-tone="calm"] { --tone-bg: #ecfdf5; --tone-border: #a7f3d0; --tone-stripe: #15803d; --tone-text: #166534; }
 .public-app-shell [data-tone="watch"] { --tone-bg: #fffbeb; --tone-border: #fde68a; --tone-stripe: #b45309; --tone-text: #92400e; }
 .public-app-shell [data-tone="alert"] { --tone-bg: var(--fg-secondary-50); --tone-border: var(--fg-secondary-100); --tone-stripe: var(--fg-secondary-600); --tone-text: var(--fg-secondary-700); }
@@ -203,7 +203,6 @@
   padding: 4px 12px 4px 15px;
   overflow: hidden;
   border: 1px solid var(--tone-border);
-  border-left: 0;
   border-radius: var(--fg-radius-lg);
   background: var(--tone-bg);
   color: var(--tone-text);
@@ -214,15 +213,6 @@
   text-align: left;
   box-shadow: var(--fg-shadow-md);
   cursor: pointer;
-}
-.public-signal-banner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: var(--tone-stripe);
 }
 .public-signal-banner:hover { filter: brightness(.97); }
 .public-signal-banner .public-app-icon { width: 20px; height: 20px; color: var(--tone-stripe); }
@@ -370,8 +360,7 @@
   margin: 12px 0 0;
   padding: 10px 12px;
   border: 1px solid var(--tone-border);
-  border-left: 4px solid var(--tone-stripe);
-  border-radius: var(--fg-radius-sm);
+  border-radius: var(--fg-radius-md);
   background: var(--tone-bg);
   color: var(--tone-text);
 }
@@ -778,9 +767,8 @@ html[data-app-update="available"] [data-public-app-status] > span::after { conte
 .public-practice-strip {
   display: grid;
   gap: 6px;
-  padding: 12px 14px 12px 16px;
+  padding: 12px 14px;
   border: 1px solid var(--tone-border);
-  border-left: 4px solid var(--tone-stripe);
   border-radius: var(--fg-radius-lg);
   background: var(--tone-bg);
   color: var(--tone-text);

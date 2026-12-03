@@ -6,8 +6,8 @@ export function generateMetadata(): Metadata {
   const profile = resolveDeploymentProfile(process.env.FLOODGUARD_APP_PROFILE ?? process.env.NEXT_PUBLIC_FLOODGUARD_APP_PROFILE);
   if (profile === "public-production") return {};
   return {
-    title: { absolute: "FloodGuard — See the flood. Understand what it changes." },
-    description: "Follow one illustrated neighborhood from changing flood conditions to the connections and preparedness questions that matter.",
+    title: { absolute: "FloodGuard — Who must act, where, and first?" },
+    description: "Why FloodGuard exists: flood maps show where the water is; FloodGuard shows who loses their way to help in Mae Sai, Thailand, and which road to check first.",
   };
 }
 
